@@ -17,11 +17,11 @@ import { CustomerQueueAssignmentModule } from './customer_queue_assignment/custo
   imports: [
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',      // your postgres username
-      password: 'Zakiyyah@2004', // your postgres password
-      database: 'qms_db',
+      host: process.env.DB_HOST,
+      port: parseInt(process.env.DB_PORT || '5432'),
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
       autoLoadEntities: true,
       synchronize: true, // ❗ use false in production
     }),
