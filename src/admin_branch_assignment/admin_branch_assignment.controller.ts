@@ -2,11 +2,15 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { AdminBranchAssignmentService } from './admin_branch_assignment.service';
 import { CreateAdminBranchAssignmentDto } from './dto/create-admin_branch_assignment.dto';
 import { UpdateAdminBranchAssignmentDto } from './dto/update-admin_branch_assignment.dto';
+import { RequirePermission } from 'src/auth/decorators/require-permission.decorator';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
+@ApiBearerAuth()
 @Controller('admin-branch-assignment')
 export class AdminBranchAssignmentController {
   constructor(private readonly adminBranchAssignmentService: AdminBranchAssignmentService) {}
 
+  @RequirePermission('admins:assign')
   @Post()
   create(@Body() createAdminBranchAssignmentDto: CreateAdminBranchAssignmentDto) {
     return this.adminBranchAssignmentService.create(createAdminBranchAssignmentDto);

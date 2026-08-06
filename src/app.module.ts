@@ -10,15 +10,21 @@ import { DepartmentModule } from './department/department.module';
 import { OrganisationModule } from './organisation/organisation.module';
 import { AdminBranchAssignmentModule } from './admin_branch_assignment/admin_branch_assignment.module';
 import { CustomerQueueAssignmentModule } from './customer_queue_assignment/customer_queue_assignment.module';
+import { ConfigModule } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
+import { PermissionModule } from './permission/permission.module';
+import { RoleModule } from './role/role.module';
+import { RolePermissionAssignmentModule } from './role_permission_assignment/role_permission_assignment.module';
 
 
 
 @Module({
   imports: [
+    ConfigModule.forRoot({isGlobal : true}),
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST,
-      port: parseInt(process.env.DB_PORT || '5432'),
+      port: 5432,
       username: process.env.DB_USERNAME,
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
@@ -33,6 +39,10 @@ import { CustomerQueueAssignmentModule } from './customer_queue_assignment/custo
     OrganisationModule,
     AdminBranchAssignmentModule,
     CustomerQueueAssignmentModule,
+    AuthModule,
+    PermissionModule,
+    RoleModule,
+    RolePermissionAssignmentModule,
   ],
   controllers: [AppController],
   providers: [AppService],

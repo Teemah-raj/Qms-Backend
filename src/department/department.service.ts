@@ -50,13 +50,11 @@ export class DepartmentService {
   }
 
   async update(id: string, updateDepartmentDto: UpdateDepartmentDto) {
-    const foundDepartment: Department =
-      await this.departmentRepository.findOneOrFail({
-        where: { id: id },
-      });
-    foundDepartment.name = updateDepartmentDto.name || '';
-    foundDepartment.email = updateDepartmentDto.email || '';
-    foundDepartment.phoneNumber = updateDepartmentDto.phoneNumber || '';
+    const foundDepartment: Department = await this.departmentRepository.findOneOrFail({
+      where: { id: id },
+    });
+
+    Object.assign(foundDepartment, updateDepartmentDto);
 
     if (updateDepartmentDto.branchId) {
       foundDepartment.branch = await this.branchService.findByIdOrFail(
@@ -64,11 +62,8 @@ export class DepartmentService {
       );
     }
 
-    const savedDepartment =
-      await this.departmentRepository.save(foundDepartment);
-
-    return savedDepartment;
-  }
+    return this.departmentRepository.save(foundDepartment);
+}
 
   remove(id: string) {
     return this.departmentRepository.delete(id);

@@ -1,3 +1,4 @@
+import { AdminBranchAssignment } from 'src/admin_branch_assignment/entities/admin_branch_assignment.entity';
 import { Branch } from 'src/branch/entities/branch.entity';
 import { Queue } from 'src/queue/entities/queue.entity';
 import {
@@ -34,6 +35,9 @@ export class Department {
 
   @OneToMany(() => Queue, (queue) => queue.department)
   queues: Queue[];
+
+  @OneToMany(() => AdminBranchAssignment, (assignment) => assignment.department)
+  adminBranchAssignments: AdminBranchAssignment[];
 
   @CreateDateColumn({
     type: 'timestamp',

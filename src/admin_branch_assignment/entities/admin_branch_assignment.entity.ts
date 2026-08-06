@@ -1,5 +1,7 @@
 import { Admin } from 'src/admin/entities/admin.entity';
 import { Branch } from 'src/branch/entities/branch.entity';
+import { Department } from 'src/department/entities/department.entity';
+import { Role } from 'src/role/entities/role.entity';
 import {
   Column,
   CreateDateColumn,
@@ -14,7 +16,7 @@ export class AdminBranchAssignment {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @ManyToOne(() => Admin, (admin) => admin.adminBranchAssignments)
+  @ManyToOne(() => Admin, (admin) => admin.adminBranchAssignments, { onDelete: 'CASCADE' })
   admin: Admin;
 
   @Column({ nullable: false })
@@ -23,8 +25,23 @@ export class AdminBranchAssignment {
   @ManyToOne(() => Branch, (branch) => branch.adminBranchAssignments)
   branch: Branch;
 
-  @Column({ nullable: false })
+  @Column({ nullable: true })
   branchId: string;
+
+  @ManyToOne(
+    () => Department,
+    (department) => department.adminBranchAssignments,
+  )
+  department: Department;
+
+  @Column({ nullable: true })
+  departmentId: string;
+
+  @ManyToOne(() => Role, (role) => role.adminBranchAssignments)
+  role: Role;
+
+  @Column({ nullable: false })
+  roleId: string;
 
   @CreateDateColumn({
     type: 'timestamp',

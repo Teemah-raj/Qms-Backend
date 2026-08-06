@@ -52,8 +52,8 @@ export class QueueService {
     const foundQueue: Queue = await this.queueRepository.findOneOrFail({
       where: { id: id },
     });
-    foundQueue.queueNumber = updateQueueDto.queueNumber || -1;
-    foundQueue.queueDate = updateQueueDto.queueDate || new Date();
+
+    Object.assign(foundQueue, updateQueueDto);
 
     if (updateQueueDto.departmentId) {
       foundQueue.department = await this.departmentService.findByIdOrFail(
@@ -61,10 +61,8 @@ export class QueueService {
       );
     }
 
-    const savedQueue = await this.queueRepository.save(foundQueue);
-
-    return savedQueue;
-  }
+    return this.queueRepository.save(foundQueue);
+}
 
   remove(id: string) {
     return this.queueRepository.delete(id);

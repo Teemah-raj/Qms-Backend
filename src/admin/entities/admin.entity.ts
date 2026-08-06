@@ -6,8 +6,6 @@ import {
   PrimaryGeneratedColumn,
   ManyToOne,
   JoinColumn,
-  ManyToMany,
-  JoinTable,
   OneToMany,
   CreateDateColumn,
   UpdateDateColumn,
@@ -21,11 +19,14 @@ export class Admin {
   @Column()
   name: string;
 
-  @Column()
+  @Column({unique:true})
   email: string;
 
   @Column()
   phoneNumber: string;
+
+  @Column({ select: false })
+  passwordHash: string;
 
   @ManyToOne(() => Organisation, (organisation) => organisation.admins)
   @JoinColumn({ name: 'organisationId' })

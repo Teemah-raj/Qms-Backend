@@ -43,18 +43,14 @@ export class CustomerService {
   }
 
   async update(id: string, updateCustomerDto: UpdateCustomerDto) {
-    const foundCustomer: Customer = await this.customerRepository.findOneOrFail(
-      {
-        where: { id: id },
-      },
-    );
-    foundCustomer.name = updateCustomerDto.name || '';
-    foundCustomer.email = updateCustomerDto.email || '';
-    foundCustomer.phoneNumber = updateCustomerDto.phoneNumber || '';
-    const savedCustomer = await this.customerRepository.save(foundCustomer);
+    const foundCustomer: Customer = await this.customerRepository.findOneOrFail({
+      where: { id: id },
+    });
 
-    return savedCustomer;
-  }
+    Object.assign(foundCustomer, updateCustomerDto);
+
+    return this.customerRepository.save(foundCustomer);
+}
 
   remove(id: string) {
     return this.customerRepository.delete(id);

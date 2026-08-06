@@ -17,6 +17,9 @@ export class Branch {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Column({nullable: true})
+  name:string;
+
   @Column()
   street: string;
 
@@ -31,6 +34,9 @@ export class Branch {
 
   @Column()
   country: string;
+
+  @Column({unique: true, nullable:true})
+  qrSlug: string;
 
   @ManyToOne(() => Organisation, (organisation) => organisation.branches)
   @JoinColumn({ name: 'organisationId' })
